@@ -23,20 +23,24 @@ def submit_issue(issue:Issue):
 
 def detect_category (description):
     description = description.lower( )
-
-    if "wi-fi" in description or "internet" in description:
+     
+    if any (word in description for word in ["wi-fi","wifi","internet","network","router"]):
         return "Network"
     
-    elif "slow" in description or "hang" in description:
-        return "performance"
+    elif any(word in description for word in["slow","hang","lag","freeze"]):
+        return "Performance"
 
-    elif "login" in description or "password" in description:
-        return "Authentication"
+    elif any(word in description for word in["login","password","account"]):
+        return "Authetication"
 
-    elif "printer" in description: return "Hardware"
-        
+    elif any(word in description for word in ["printer","keyboard","mouse","monitor"]):
+        return "Hardware"
+    
+    elif any(word in description for word in["application","software","crash","error"]):
+        return "Software"
+
     else:
-        return "other"
+        return "Other"    
     
 def suggest_solution(category):
     if category == "Network":
@@ -45,6 +49,8 @@ def suggest_solution(category):
         return "Close unnecessary applications and restart your computer."
     elif category == "Authentication":
         return "Check your username and password."
+    elif category == "Software":
+        return "Update the application , check for errors,and reinstall if needed."
     elif category == "Hardware":
         return "Check your hardware connection and restart your device."
     else:
